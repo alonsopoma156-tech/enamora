@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Jacovich Barbería Clásica · Propuesta conceptual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --carbon:#161616;
+  --carbon-2:#1E1C1A;
+  --ivory:#F2E8D4;
+  --ivory-dim:rgba(242,232,212,.62);
+  --ivory-line:rgba(242,232,212,.14);
+  --bronze:#A88B58;
+  --bronze-hi:#C2A56F;
+  --leather:#50352B;
+  --serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --pad:clamp(20px,4.2vw,64px);
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--carbon);color:var(--ivory);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--bronze-hi);outline-offset:4px}
+
+/* Film grain over everything */
+body::after{
+  content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
+  background-image:var(--grain);opacity:.07;mix-blend-mode:overlay;
+  animation:grain 1.2s steps(4) infinite;
+}
+@keyframes grain{
+  0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}
+  50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,3%)}100%{transform:translate(0,0)}
+}
+
+/* ---------- Concept ribbon ---------- */
+.concept{
+  position:relative;z-index:30;
+  display:flex;justify-content:center;align-items:center;gap:10px;
+  padding:7px var(--pad);
+  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(242,232,212,.45);border-bottom:1px solid var(--ivory-line);
+}
+.concept i{width:5px;height:5px;border-radius:50%;background:var(--bronze);opacity:.8;font-style:normal}
+
+/* ---------- Navigation ---------- */
+.nav{
+  position:relative;z-index:30;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:22px var(--pad);
+}
+.brand{display:flex;align-items:center;gap:14px;justify-self:start}
+.logo-ph{
+  width:46px;height:46px;border-radius:50%;flex:none;
+  border:1px dashed rgba(168,139,88,.7);
+  display:grid;place-items:center;position:relative;
+  font-family:var(--serif);font-style:italic;font-size:20px;color:var(--bronze-hi);
+}
+.logo-ph::after{
+  content:"LOGO";position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);
+  font-family:var(--sans);font-style:normal;font-size:7.5px;letter-spacing:.22em;color:rgba(168,139,88,.6);
+}
+.brand-name{line-height:1}
+.brand-name b{display:block;font-family:var(--serif);font-weight:500;font-size:21px;letter-spacing:.02em}
+.brand-name span{display:block;margin-top:5px;font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--bronze)}
+.links{display:flex;gap:clamp(22px,3vw,44px);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.links a{position:relative;padding:6px 0;color:var(--ivory-dim);transition:color .3s}
+.links a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--bronze);
+  transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease);
+}
+.links a:hover,.links a[aria-current]{color:var(--ivory)}
+.links a:hover::after,.links a[aria-current]::after{transform:scaleX(1);transform-origin:left}
+.nav-cta{justify-self:end;display:flex;align-items:center;gap:18px}
+.btn-sm{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:12px 20px;border:1px solid var(--bronze);
+  font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  transition:background .3s,color .3s;
+}
+.btn-sm:hover{background:var(--bronze);color:var(--carbon)}
+.burger{display:none;width:44px;height:44px;position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:1px;background:var(--ivory);transition:transform .4s var(--ease),opacity .3s}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:26px;left:19px}
+.menu-open .burger span:nth-child(1){transform:translateY(4.5px) rotate(45deg)}
+.menu-open .burger span:nth-child(2){left:11px;transform:translateY(-4.5px) rotate(-45deg)}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  column-gap:24px;
+  padding:clamp(16px,3vw,40px) var(--pad) 0;
+  min-height:calc(100vh - 128px);
+  min-height:calc(100svh - 128px);
+}
+.hero-copy{
+  grid-column:1 / span 7;grid-row:1;
+  position:relative;z-index:5;
+  display:flex;flex-direction:column;justify-content:center;
+  padding-bottom:clamp(28px,5vh,64px);
+}
+.eyebrow{
+  display:flex;align-items:center;gap:16px;
+  font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--bronze);
+}
+.eyebrow::before{content:"";width:48px;height:1px;background:var(--bronze)}
+h1{
+  margin-top:clamp(22px,3.4vh,36px);
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(56px,7.6vw,132px);line-height:.94;letter-spacing:-.025em;
+}
+h1 .l{display:block;overflow:hidden;padding-bottom:.04em}
+h1 .l > span{display:inline-block}
+h1 .l:nth-child(2){padding-left:clamp(40px,8vw,150px)}
+h1 em{font-style:italic;color:var(--bronze-hi)}
+.sub{
+  margin-top:clamp(22px,3.4vh,34px);max-width:440px;
+  font-size:clamp(15px,1.15vw,17.5px);line-height:1.65;color:var(--ivory-dim);
+  padding-left:clamp(40px,8vw,150px);
+}
+.ctas{
+  margin-top:clamp(28px,4.5vh,44px);
+  display:flex;flex-wrap:wrap;align-items:center;gap:18px 30px;
+  padding-left:clamp(40px,8vw,150px);
+}
+.btn-primary{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;gap:18px;
+  padding:21px 30px 21px 32px;
+  background:var(--bronze);color:var(--carbon);
+  font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  box-shadow:0 18px 50px -18px rgba(168,139,88,.65);
+  transition:transform .4s var(--ease),box-shadow .4s;
+}
+.btn-primary::before{
+  content:"";position:absolute;inset:0;background:var(--ivory);
+  transform:translateY(101%);transition:transform .5s var(--ease);
+}
+.btn-primary > *{position:relative}
+.btn-primary:hover::before{transform:translateY(0)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 24px 60px -18px rgba(168,139,88,.8)}
+.btn-primary svg{transition:transform .4s var(--ease)}
+.btn-primary:hover svg{transform:translateX(5px)}
+.btn-primary::after{ /* gentle sheen to draw the eye */
+  content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+  animation:sheen 5.5s 2.4s var(--ease) infinite;
+}
+@keyframes sheen{0%{left:-60%}22%,100%{left:130%}}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  padding:10px 0;border-bottom:1px solid var(--ivory-line);transition:border-color .3s,color .3s;
+}
+.btn-ghost:hover{border-color:var(--bronze);color:var(--bronze-hi)}
+
+/* Rating slot */
+.rating{
+  margin-top:clamp(34px,6vh,64px);margin-left:clamp(40px,8vw,150px);
+  display:inline-grid;grid-template-columns:auto 1px auto;align-items:center;gap:22px;
+  align-self:flex-start;
+  padding:16px 24px 16px 20px;
+  border:1px solid var(--ivory-line);background:rgba(22,22,22,.55);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.rating .g{display:flex;align-items:center;gap:12px}
+.g-mark{width:30px;height:30px;border-radius:50%;background:var(--ivory);display:grid;place-items:center}
+.score{font-family:var(--serif);font-size:34px;line-height:1}
+.rating .div{width:1px;height:38px;background:var(--ivory-line)}
+.stars{display:flex;gap:3px;color:var(--bronze-hi)}
+.rating small{display:block;margin-top:6px;font-size:11.5px;letter-spacing:.04em;color:var(--ivory-dim)}
+.rating small b{color:var(--ivory);font-weight:600}
+
+/* Visual column */
+.hero-visual{
+  grid-column:8 / span 5;grid-row:1;
+  position:relative;
+  margin-bottom:-1px;
+}
+.photo{
+  position:absolute;overflow:hidden;isolation:isolate;transform:translateZ(0);
+  background:var(--leather);
+}
+.photo .img{
+  position:absolute;inset:-6%;
+  background:
+    radial-gradient(120% 70% at 70% 18%, rgba(242,232,212,.30), transparent 55%),
+    radial-gradient(90% 60% at 20% 85%, rgba(168,139,88,.35), transparent 60%),
+    linear-gradient(165deg,#6a4a3b 0%,#50352B 38%,#2a1d18 72%,#161616 100%);
+  animation:kenburns 22s ease-in-out infinite alternate;
+}
+.photo .img::before{ /* faux window light stripes */
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(112deg,transparent 0 46px,rgba(242,232,212,.06) 46px 52px,transparent 52px 120px);
+  mix-blend-mode:screen;
+}
+.photo::after{ /* vignette + grain */
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 90% at 50% 40%,transparent 35%,rgba(10,10,10,.7));
+}
+@keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.08) translate(-2%,-1.5%)}}
+.ph-label{
+  position:absolute;z-index:2;left:18px;bottom:16px;right:18px;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:12px;
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,232,212,.7);
+}
+.ph-label b{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:0;text-transform:none;font-size:15px;color:var(--ivory)}
+.ph-tag{
+  position:absolute;z-index:2;top:16px;left:18px;
+  display:flex;align-items:center;gap:8px;
+  font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,232,212,.55);
+}
+.ph-tag::before{content:"";width:14px;height:10px;border:1px solid currentColor;border-radius:2px}
+.photo-main{
+  top:0;right:calc(var(--pad) * -1);bottom:0;left:0;
+  border-radius:999px 999px 0 0;
+}
+.photo-main .ph-tag{top:auto;bottom:62px}
+.photo-small{
+  width:44%;aspect-ratio:4/5;left:-26%;bottom:13%;z-index:3;
+  border:6px solid var(--carbon);
+}
+.photo-small .img{
+  background:
+    radial-gradient(80% 60% at 30% 25%, rgba(242,232,212,.32), transparent 60%),
+    linear-gradient(200deg,#2d2420 0%,#50352B 50%,#1b1512 100%);
+  animation-duration:18s;
+}
+.badge{
+  position:absolute;z-index:4;top:9%;left:-14%;
+  width:128px;height:128px;
+}
+.badge svg{width:100%;height:100%;animation:spin 40s linear infinite}
+.badge .core{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-family:var(--serif);font-style:italic;font-size:30px;color:var(--bronze-hi);
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Sedes strip */
+.sedes{
+  grid-column:1 / -1;grid-row:2;
+  position:relative;z-index:6;
+  display:grid;grid-template-columns:auto 1fr 1fr auto;align-items:center;gap:32px;
+  padding:20px 0 26px;border-top:1px solid var(--ivory-line);
+  background:var(--carbon);
+}
+.sedes .lbl{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--bronze)}
+.sede{display:flex;align-items:baseline;gap:14px;font-size:13px;color:var(--ivory-dim)}
+.sede b{font-family:var(--serif);font-weight:400;font-size:19px;color:var(--ivory)}
+.sede .n{font-size:10px;letter-spacing:.2em;color:var(--bronze)}
+.scroll{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(242,232,212,.45)}
+.scroll i{width:1px;height:30px;background:var(--ivory-line);position:relative;overflow:hidden}
+.scroll i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--bronze);animation:drip 2.4s var(--ease) infinite}
+@keyframes drip{to{top:110%}}
+
+.vert{
+  position:absolute;z-index:4;left:calc(var(--pad) * .38);top:50%;
+  transform:translate(-50%,-50%) rotate(-90deg);
+  font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:rgba(242,232,212,.3);white-space:nowrap;
+}
+
+/* Mobile sticky booking bar */
+.mbar{display:none}
+
+/* ---------- Mobile menu ---------- */
+.sheet{
+  position:fixed;inset:0;z-index:60;background:var(--carbon);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:110px var(--pad) calc(32px + env(safe-area-inset-bottom));
+  opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s;
+}
+.menu-open .sheet{opacity:1;visibility:visible}
+.sheet nav a{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:16px 0;border-bottom:1px solid var(--ivory-line);
+  font-family:var(--serif);font-size:38px;
+}
+.sheet nav a small{font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:var(--bronze)}
+.sheet .addr{font-size:12.5px;line-height:1.9;color:var(--ivory-dim)}
+
+/* ---------- Demo modal ---------- */
+.modal{
+  position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;
+  background:rgba(10,10,10,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;
+}
+.modal.open{opacity:1;visibility:visible}
+.card{
+  width:min(460px,100%);background:var(--carbon-2);border:1px solid var(--ivory-line);
+  padding:34px 30px 28px;transform:translateY(16px);transition:transform .5s var(--ease);
+}
+.modal.open .card{transform:none}
+.card .k{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--bronze)}
+.card h2{margin-top:12px;font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1}
+.card p{margin-top:12px;font-size:13.5px;line-height:1.65;color:var(--ivory-dim)}
+.picks{margin-top:22px;display:grid;gap:10px}
+.pick{
+  display:flex;justify-content:space-between;align-items:center;text-align:left;
+  padding:15px 16px;border:1px solid var(--ivory-line);transition:border-color .3s,background .3s;
+}
+.pick b{display:block;font-family:var(--serif);font-weight:400;font-size:19px}
+.pick span{font-size:12px;color:var(--ivory-dim)}
+.pick:hover,.pick.on{border-color:var(--bronze);background:rgba(168,139,88,.08)}
+.pick .dot{width:14px;height:14px;border-radius:50%;border:1px solid var(--bronze);flex:none}
+.pick.on .dot{background:var(--bronze);box-shadow:inset 0 0 0 3px var(--carbon-2)}
+.note{
+  margin-top:18px;padding:12px 14px;border-left:2px solid var(--bronze);
+  font-size:12px;line-height:1.55;color:var(--ivory-dim);background:rgba(242,232,212,.04);
+}
+.card .close{margin-top:20px;width:100%;padding:15px;background:var(--bronze);color:var(--carbon);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+
+/* ---------- Entrance animations ---------- */
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+h1 .l > span{transform:translateY(105%);transition:transform 1.2s var(--ease)}
+.photo-main{opacity:0;transform:translateY(60px) translateZ(0);transition:opacity 1.4s var(--ease),transform 1.6s var(--ease)}
+.loaded .rv{opacity:1;transform:none}
+.loaded h1 .l > span{transform:none}
+.loaded .photo-main{opacity:1;transform:translateZ(0)}
+.d1{transition-delay:.15s!important}.d2{transition-delay:.3s!important}.d3{transition-delay:.45s!important}
+.d4{transition-delay:.7s!important}.d5{transition-delay:.9s!important}.d6{transition-delay:1.1s!important}
+.d7{transition-delay:1.35s!important}
+
+/* ---------- Tablet ---------- */
+@media (max-width:1100px){
+  .links{display:none}
+  .hero-copy{grid-column:1 / span 8}
+  .hero-visual{grid-column:8 / span 5}
+  .photo-small{display:none}
+  .badge{left:-30%}
+}
+
+/* ---------- Mobile: distinct composition ---------- */
+@media (max-width:760px){
+  .concept{font-size:9px;letter-spacing:.14em;padding:6px 16px;white-space:nowrap}
+  .concept .long{display:none}
+  .nav{grid-template-columns:1fr auto;padding:14px 20px;position:absolute;left:0;right:0;top:27px}
+  .nav-cta .btn-sm{display:none}
+  .burger{display:block;z-index:70}
+  .brand{position:relative;z-index:70}
+  .logo-ph{width:40px;height:40px;font-size:17px}
+  .logo-ph::after{display:none}
+  .brand-name b{font-size:18px}
+  .brand-name span{font-size:8.5px}
+  .hero{
+    display:flex;flex-direction:column;padding:0;min-height:auto;
+  }
+  .hero-visual{
+    order:1;height:46svh;min-height:330px;margin:0;
+  }
+  .photo-main{inset:0;right:0;border-radius:0 0 50% 50% / 0 0 36px 36px}
+  .photo-main .ph-tag{top:88px;bottom:auto;left:20px}
+  .photo-main .ph-label{display:none}
+  .photo-main::before{ /* fade into carbon for legibility */
+    content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,rgba(22,22,22,.85) 0%,transparent 26%,transparent 55%,rgba(22,22,22,.5) 100%);
+  }
+  .badge{width:96px;height:96px;left:auto;right:20px;top:auto;bottom:-30px}
+  .badge .core{font-size:24px}
+  .badge{background:var(--carbon);border-radius:50%}
+  .vert{display:none}
+  .hero-copy{order:2;padding:0 22px 34px;margin-top:-6px}
+  .eyebrow{font-size:10px;letter-spacing:.28em}
+  .eyebrow::before{width:28px}
+  h1{font-size:clamp(46px,13.4vw,66px);line-height:.98;margin-top:18px}
+  h1 .l:nth-child(2){padding-left:0}
+  .sub{padding-left:0;font-size:15px;max-width:none}
+  .ctas{padding-left:0;flex-direction:column;align-items:stretch;gap:14px}
+  .btn-primary{justify-content:space-between;padding:20px 22px}
+  .btn-ghost{justify-content:center;border:1px solid var(--ivory-line);padding:17px}
+  .rating{margin-left:0;margin-top:26px;align-self:stretch;grid-template-columns:auto 1px 1fr;gap:16px;padding:14px 16px}
+  .score{font-size:30px}
+  .sedes{
+    order:3;grid-template-columns:1fr;gap:14px;margin:0 22px;padding:22px 0 calc(110px + env(safe-area-inset-bottom));
+  }
+  .sede{flex-direction:column;gap:2px}
+  .sede .n{display:none}
+  .scroll{display:none}
+  .mbar{
+    display:flex;position:fixed;z-index:50;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));
+    align-items:center;gap:10px;padding:8px;
+    background:rgba(30,28,26,.86);border:1px solid var(--ivory-line);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    transform:translateY(140%);transition:transform .7s var(--ease) 1.6s;
+  }
+  .loaded .mbar{transform:none}
+  .mbar .btn-primary{flex:1;padding:17px 18px;font-size:12px;box-shadow:none}
+  .mbar .call{width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--ivory-line)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body>
+
+<div class="concept" role="note"><i></i>Propuesta conceptual no oficial<span class="long"> · Prototipo de diseño, no afiliado a la marca</span></div>
+
+<header class="nav">
+  <a href="#inicio" class="brand" aria-label="Jacovich Barbería Clásica, inicio">
+    <span class="logo-ph" aria-hidden="true">J</span>
+    <span class="brand-name"><b>Jacovich</b><span>Barbería Clásica</span></span>
+  </a>
+  <nav class="links" aria-label="Principal">
+    <a href="#inicio" aria-current="page">Inicio</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#sedes">Sedes</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <div class="nav-cta">
+    <button class="btn-sm" data-book>Reservar
+      <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor"/></svg>
+    </button>
+    <button class="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="sheet" aria-hidden="true">
+  <nav aria-label="Menú móvil">
+    <a href="#inicio">Inicio <small>01</small></a>
+    <a href="#servicios">Servicios <small>02</small></a>
+    <a href="#sedes">Sedes <small>03</small></a>
+    <a href="#contacto">Contacto <small>04</small></a>
+  </nav>
+  <p class="addr">Surquillo — Av. Manuel Villarán 714<br>San Isidro — Av. Petit Thouars 3215</p>
+</div>
+
+<main class="hero" id="inicio">
+  <span class="vert" aria-hidden="true">Lima — Perú</span>
+
+  <div class="hero-copy">
+    <p class="eyebrow rv">Barbería clásica · Lima</p>
+    <h1>
+      <span class="l"><span class="d1">La tradición</span></span>
+      <span class="l"><span class="d2">de un <em>buen</em></span></span>
+      <span class="l"><span class="d3">corte.</span></span>
+    </h1>
+    <p class="sub rv d4">Barbería clásica, técnica moderna y atención personalizada.</p>
+    <div class="ctas rv d5">
+      <button class="btn-primary" data-book>
+        <span>Reserva tu cita</span>
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.4"/></svg>
+      </button>
+      <a class="btn-ghost" href="#sedes">Conoce nuestras sedes
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 9L9 1M3 1h6v6" stroke="currentColor"/></svg>
+      </a>
+    </div>
+
+    <!-- Espacio para valoración de Google verificada. Reconfirmar cifra en la ficha antes de publicar. -->
+    <div class="rating rv d6" aria-label="Valoración en Google: 5,0 de 5 con 573 reseñas, sede Surquillo">
+      <div class="g">
+        <span class="g-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.4 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>
+        </span>
+        <span class="score">5,0</span>
+      </div>
+      <span class="div" aria-hidden="true"></span>
+      <div>
+        <div class="stars" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.6 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.6 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.6 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.6 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.6 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg>
+        </div>
+        <small><b>573 reseñas</b> en Google · Sede Surquillo</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+    <div class="photo photo-main">
+      <div class="img"></div>
+      <span class="ph-tag">Fotografía real del local</span>
+      <div class="ph-label"><b>El sillón, la navaja, el oficio.</b><span>Placeholder · 4:5</span></div>
+    </div>
+    <div class="photo photo-small rv d7">
+      <div class="img"></div>
+      <span class="ph-tag">Barbero en acción</span>
+    </div>
+    <div class="badge rv d6">
+      <svg viewBox="0 0 120 120">
+        <defs><path id="c" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs>
+        <circle cx="60" cy="60" r="59" fill="none" stroke="rgba(168,139,88,.45)"/>
+        <text fill="#A88B58" font-family="Manrope, sans-serif" font-size="9.2" letter-spacing="3.6">
+          <textPath href="#c">SURQUILLO · SAN ISIDRO · LIMA · </textPath>
+        </text>
+      </svg>
+      <span class="core">J</span>
+    </div>
+  </div>
+
+  <div class="sedes rv d7" id="sedes">
+    <span class="lbl">Dos sedes</span>
+    <p class="sede"><span class="n">01</span><b>Surquillo</b> Av. Manuel Villarán 714</p>
+    <p class="sede"><span class="n">02</span><b>San Isidro</b> Av. Petit Thouars 3215</p>
+    <span class="scroll"><i></i>Desliza</span>
+  </div>
+</main>
+
+<div class="mbar">
+  <button class="btn-primary" data-book>
+    <span>Reserva tu cita</span>
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.4"/></svg>
+  </button>
+  <a class="call" href="#sedes" aria-label="Ver sedes">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+  </a>
+</div>
+
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt" aria-hidden="true">
+  <div class="card">
+    <p class="k">Reserva · Demostración</p>
+    <h2 id="mt">¿En qué sede te esperamos?</h2>
+    <p>Elige la sede para continuar con tu reserva.</p>
+    <div class="picks">
+      <button class="pick on"><span><b>Surquillo</b><span>Av. Manuel Villarán 714</span></span><i class="dot"></i></button>
+      <button class="pick"><span><b>San Isidro</b><span>Av. Petit Thouars 3215</span></span><i class="dot"></i></button>
+    </div>
+    <p class="note">Prototipo conceptual: en la versión final este paso se conectará al canal de reservas que elija la barbería (por ejemplo, WhatsApp o una agenda en línea). No se registra ninguna cita.</p>
+    <button class="close">Entendido</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, body=document.body;
+  requestAnimationFrame(function(){setTimeout(function(){body.classList.add('loaded')},80)});
+
+  var burger=document.querySelector('.burger'), sheet=document.querySelector('.sheet');
+  function menu(open){
+    body.classList.toggle('menu-open',open);
+    burger.setAttribute('aria-expanded',open);
+    burger.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');
+    sheet.setAttribute('aria-hidden',!open);
+  }
+  burger.addEventListener('click',function(){menu(!body.classList.contains('menu-open'))});
+  sheet.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});
+
+  var modal=document.querySelector('.modal'), lastFocus;
+  function show(open){
+    modal.classList.toggle('open',open);modal.setAttribute('aria-hidden',!open);
+    if(open){lastFocus=document.activeElement;modal.querySelector('.pick.on').focus()}
+    else if(lastFocus){lastFocus.focus()}
+  }
+  document.querySelectorAll('[data-book]').forEach(function(b){b.addEventListener('click',function(){menu(false);show(true)})});
+  modal.querySelector('.close').addEventListener('click',function(){show(false)});
+  modal.addEventListener('click',function(e){if(e.target===modal)show(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){show(false);menu(false)}});
+  modal.querySelectorAll('.pick').forEach(function(p){p.addEventListener('click',function(){
+    modal.querySelectorAll('.pick').forEach(function(x){x.classList.remove('on')});p.classList.add('on');
+  })});
+
+  // Subtle parallax on desktop pointer
+  var vis=document.querySelector('.hero-visual');
+  if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
+    window.addEventListener('pointermove',function(e){
+      var x=(e.clientX/innerWidth-.5), y=(e.clientY/innerHeight-.5);
+      vis.querySelector('.photo-small').style.translate=(x*-14)+'px '+(y*-10)+'px';
+      vis.querySelector('.badge').style.translate=(x*10)+'px '+(y*8)+'px';
+    });
+  }
+})();
+</script>
+</body>
+</html>
