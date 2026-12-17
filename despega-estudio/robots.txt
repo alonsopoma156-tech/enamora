@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://despegaestudio.com/sitemap.xml

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Ilustración conceptual de barbería">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1712"/><stop offset="1" stop-color="#2d241a"/></linearGradient>
+    <linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c879" stop-opacity=".55"/><stop offset="1" stop-color="#f2c879" stop-opacity="0"/></linearGradient>
+    <linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3b22"/><stop offset="1" stop-color="#4b2213"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect x="0" y="380" width="800" height="120" fill="#16120d"/>
+  <g opacity=".5">
+    <path d="M0 440 H800 M0 470 H800" stroke="#2a2219" stroke-width="2"/>
+  </g>
+  <!-- mirror -->
+  <rect x="470" y="70" width="230" height="250" rx="115" fill="#3a3024" stroke="#c9a15b" stroke-width="6"/>
+  <rect x="490" y="90" width="190" height="210" rx="95" fill="#4a3e30" opacity=".7"/>
+  <!-- lamps -->
+  <path d="M190 0 v60" stroke="#c9a15b" stroke-width="3"/><path d="M160 60 h60 l-12 26 h-36z" fill="#c9a15b"/>
+  <path d="M135 86 L245 86 L330 380 L50 380Z" fill="url(#lamp)" opacity=".5"/>
+  <!-- barber pole -->
+  <rect x="380" y="110" width="34" height="170" rx="17" fill="#f4efe6"/>
+  <clipPath id="pole"><rect x="380" y="110" width="34" height="170" rx="17"/></clipPath>
+  <g clip-path="url(#pole)" stroke="#b8322a" stroke-width="10">
+    <path d="M360 120 l80 40 M360 155 l80 40 M360 190 l80 40 M360 225 l80 40 M360 260 l80 40 M360 85 l80 40"/>
+  </g>
+  <g stroke="#1e5bb8" stroke-width="6" clip-path="url(#pole)" opacity=".9">
+    <path d="M360 138 l80 40 M360 173 l80 40 M360 208 l80 40 M360 243 l80 40"/>
+  </g>
+  <rect x="374" y="96" width="46" height="16" rx="6" fill="#c9a15b"/><rect x="374" y="278" width="46" height="16" rx="6" fill="#c9a15b"/>
+  <!-- chair -->
+  <rect x="120" y="250" width="160" height="40" rx="18" fill="url(#leather)"/>
+  <rect x="140" y="150" width="120" height="110" rx="26" fill="url(#leather)"/>
+  <rect x="100" y="240" width="30" height="16" rx="8" fill="#c9a15b"/><rect x="270" y="240" width="30" height="16" rx="8" fill="#c9a15b"/>
+  <rect x="192" y="290" width="16" height="70" fill="#9a9a9a"/>
+  <ellipse cx="200" cy="372" rx="70" ry="12" fill="#8d8d8d"/>
+  <rect x="150" y="300" width="100" height="10" rx="5" fill="#c9a15b"/>
+  <!-- tools -->
+  <g transform="translate(560 360)">
+    <rect x="-80" y="0" width="200" height="16" rx="4" fill="#3a2d20"/>
+    <rect x="-60" y="-34" width="14" height="34" rx="4" fill="#c9a15b"/><rect x="-62" y="-44" width="18" height="12" rx="3" fill="#f4efe6"/>
+    <rect x="-20" y="-50" width="26" height="50" rx="6" fill="#2f6b55"/><rect x="-14" y="-60" width="14" height="12" rx="2" fill="#c9a15b"/>
+    <path d="M40 -6 l50 -30" stroke="#d9d9d9" stroke-width="6" stroke-linecap="round"/><circle cx="36" cy="-4" r="7" fill="none" stroke="#d9d9d9" stroke-width="4"/>
+  </g>
+</svg>
